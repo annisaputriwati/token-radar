@@ -13,7 +13,7 @@
       <div class="brand-mark" aria-hidden="true"><span></span></div>
       <div>
         <h1>Launch Signal</h1>
-        <p class="tagline">Token launch radar: protocols that still record no token, ranked by a fitted value model, launch odds measured from the snapshot itself, and farm plans netted to a verdict.</p>
+        <p class="tagline">Token launch radar: protocols that still record no token, ranked by a fitted value model whose terms must pass two blind tests, launch odds chosen the same way, and farm plans netted per hour to a verdict.</p>
       </div>
     </div>
     <div class="mast-meta" id="mast-meta"></div>
@@ -23,6 +23,8 @@
 
 <main>
   <section class="model-strip" id="model-strip"></section>
+
+  <section class="integrity" id="integrity"></section>
 
   <section class="board-head">
     <h2>The board <span class="board-count" id="board-count"></span></h2>
@@ -84,15 +86,25 @@
   <section class="model" id="model">
     <h2>How the number is made</h2>
     <div id="model-body"></div>
-    <h3>Held-out validation: every candidate, scored blind</h3>
+    <h3>The value tournament: two blind tests, a term kept only if it passes both</h3>
     <table class="board mult-table">
       <thead>
-        <tr><th>Candidate model</th><th class="num">Held-out median |log error|</th><th>Fate</th></tr>
+        <tr><th>Candidate term</th><th class="num">Held-out split</th><th class="num">Leave-one-out</th><th>Fate</th></tr>
       </thead>
-      <tbody id="valid-body"></tbody>
+      <tbody id="value-terms-body"></tbody>
     </table>
+    <h3>The odds tournament: base-rate bandings under the same rule, scored by Brier</h3>
+    <table class="board mult-table">
+      <thead>
+        <tr><th>Candidate banding</th><th class="num">Brier, held-out</th><th class="num">Brier, leave-one-out</th><th>Fate</th></tr>
+      </thead>
+      <tbody id="odds-terms-body"></tbody>
+    </table>
+    <div id="odds-summary"></div>
     <h3>Launch odds: the snapshot's own base rates</h3>
     <div id="odds-body"></div>
+    <h3>Rank ranges: a bootstrap over the fit's residuals</h3>
+    <div id="boot-body"></div>
     <h3>The census: every protocol in the snapshot</h3>
     <div id="census-body"></div>
     <h3>Farm accounting: how a verdict is netted</h3>

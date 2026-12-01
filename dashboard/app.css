@@ -126,11 +126,25 @@ h3 { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: 
   font-family: var(--mono);
   font-size: 13px;
   color: var(--muted);
-  overflow-x: auto;
-  white-space: nowrap;
+  line-height: 1.65;
 }
 .model-strip b { color: var(--text); font-weight: 600; }
 .model-strip .op { color: var(--signal); padding: 0 4px; }
+
+/* ---- integrity strip ---- */
+
+.integrity { margin-top: 14px; }
+.integrity h2 { margin: 18px 0 10px; font-size: 13px; color: var(--muted); }
+.integrity h2 .all-pass { color: var(--signal); font-family: var(--mono); letter-spacing: 0; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.check {
+  border: 1px solid var(--line); border-left: 3px solid var(--signal);
+  background: var(--panel); padding: 8px 12px; max-width: 430px;
+  font-size: 12.5px; color: var(--muted);
+}
+.check .ck-head { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--signal); margin-bottom: 3px; }
+.check.fail { border-left-color: var(--red); }
+.check.fail .ck-head { color: var(--red); }
 
 /* ---- controls ---- */
 
