@@ -46,6 +46,11 @@ if (issue !== null) {
   process.stderr.write(`launch signal: the model wrote a board the gate refuses: ${issue}\n`);
   process.exit(1);
 }
+const failedChecks = radar.integrity.filter((c) => !c.pass);
+if (failedChecks.length > 0) {
+  process.stderr.write(`launch signal: the build failed its own integrity checks: ${failedChecks.map((c) => c.id).join(', ')}\n`);
+  process.exit(1);
+}
 
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'board.json'), `${JSON.stringify({ rows: board })}\n`);
